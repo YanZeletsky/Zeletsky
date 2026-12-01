@@ -455,6 +455,141 @@ a:focus-visible, summary:focus-visible {
   .faq-list details p { padding: 0 16px 16px; }
 }
 
+/* A composed phone layout for the landing page. */
+.menu-toggle { display: none; }
+@media (max-width: 650px) {
+  .header { position: relative; z-index: 20; min-height: 60px; flex-wrap: nowrap; gap: 12px; padding: 8px 0; }
+  .header .brand { gap: 8px; font-size: 18px; }
+  .header .brand-symbol { width: 40px; height: 32px; }
+  .menu-toggle {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid rgba(23,56,29,.22);
+    border-radius: 13px;
+    background: rgba(249,238,226,.72);
+    color: var(--green);
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .menu-toggle:hover, .menu-toggle:focus-visible { border-color: var(--green-soft); background: rgba(255,255,255,.62); }
+  .menu-toggle:focus-visible { outline: 2px solid var(--green-soft); outline-offset: 3px; }
+  .menu-toggle span { display: block; width: 18px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .22s ease, opacity .18s ease; }
+  .menu-open .menu-toggle span:first-child { transform: translateY(6.5px) rotate(45deg); }
+  .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-toggle span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
+  .header .nav {
+    position: absolute;
+    top: calc(100% + 7px);
+    right: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    width: min(250px, 100%);
+    padding: 7px;
+    overflow: visible;
+    border: 1px solid rgba(112,131,101,.26);
+    border-radius: 15px;
+    background: rgba(249,238,226,.9);
+    box-shadow: 0 14px 35px rgba(31,47,29,.14);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    font-size: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-7px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  }
+  .header.menu-open .nav { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+  .header .nav a { padding: 12px 13px; border: 0; border-radius: 9px; }
+  .header .nav a[aria-current="page"] { background: rgba(112,131,101,.12); }
+  .header .nav a:not([aria-current="page"]):hover, .header .nav a:not([aria-current="page"]):focus-visible { border: 0; background: rgba(112,131,101,.1); }
+
+  .hero {
+    min-height: clamp(570px, 148vw, 630px);
+    background-color: var(--cream);
+    background-image: linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.98) 32%, rgba(249,238,226,.76) 42%, rgba(249,238,226,.1) 58%, rgba(249,238,226,0) 69%, var(--cream) 100%), url("yoga-assets/canvas-0.png");
+    background-position: center, 72% bottom;
+    background-size: 100% 100%, auto 52%;
+    background-repeat: no-repeat;
+  }
+  .hero-inner { padding: 35px 0 0; }
+  .hero h1 { margin-bottom: 15px; font-size: clamp(40px, 10.8vw, 47px); line-height: 1.02; letter-spacing: -.045em; }
+  .hero p { max-width: 315px; font-size: 16px; line-height: 1.38; }
+  .directions { grid-template-columns: minmax(0,1fr); gap: 15px; margin-top: -19px; padding-top: 0; }
+  .direction {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1.42;
+    border-color: rgba(112,131,101,.28);
+    border-radius: 18px;
+    background: var(--cream-card);
+    box-shadow: 0 8px 22px rgba(43,54,38,.06);
+  }
+  .direction > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .direction:first-child > img { object-position: 56% center; }
+  .direction:nth-child(2) > img { object-position: 45% center; }
+  .direction::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(249,238,226,.38) 0%, rgba(249,238,226,0) 34%, rgba(249,238,226,.08) 55%, rgba(249,238,226,.58) 78%, rgba(249,238,226,.97) 100%);
+    content: "";
+    pointer-events: none;
+  }
+  .direction-copy {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 40px;
+    grid-template-areas: "title action" "description action";
+    align-items: end;
+    gap: 6px 12px;
+    min-height: 54%;
+    padding: 36px 16px 16px;
+    background: linear-gradient(to bottom, rgba(249,238,226,0) 0%, rgba(249,238,226,.65) 28%, rgba(249,238,226,.9) 100%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .direction-copy strong { grid-area: title; margin: 0; font-size: clamp(25px, 6.7vw, 29px); line-height: 1.05; letter-spacing: -.035em; white-space: nowrap; }
+  .direction-copy > span { grid-area: description; max-width: none; font-size: 14px; line-height: 1.36; }
+  .direction-copy > span br { display: none; }
+  .direction i { grid-area: action; align-self: end; width: 38px; height: 38px; margin: 0 0 1px; font-size: 20px; }
+
+  .about { padding: 49px 0 39px; }
+  .about-inner { gap: 10px; }
+  .about h2 { max-width: 100%; margin-bottom: 15px; font-size: clamp(29px, 8.2vw, 34px); line-height: 1.08; letter-spacing: -.04em; }
+  .about p { font-size: 16px; line-height: 1.45; }
+  .rule { margin: 19px 0 13px; }
+  .about p.signature { font-size: 15px; }
+  .about::after { opacity: .24; }
+  .mandala { width: min(68%, 245px); margin-top: 7px; }
+
+  .footer { padding: 19px 0; }
+  .footer-inner { align-items: center; justify-content: space-between; flex-wrap: nowrap; gap: 12px; }
+  .brand-footer { width: auto; gap: 8px; padding: 0; border: 0; font-size: clamp(15px, 4vw, 18px); }
+  .brand-footer .brand-symbol { width: 38px; height: 30px; }
+  .footer-nav { display: none; }
+  .social { flex: none; gap: 13px; margin: 0; }
+  .social svg { width: 20px; height: 20px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
