@@ -451,7 +451,7 @@ a:focus-visible, summary:focus-visible {
   .menu-toggle { display: none; }
 @media (max-width: 650px) {
   :root {
-    --mobile-hero-height: clamp(320px, 85vw, 360px);
+    --mobile-hero-height: clamp(270px, 70vw, 300px);
     --mobile-section-gap: 30px;
   }
   .header { position: relative; z-index: 20; min-height: 60px; flex-wrap: nowrap; gap: 12px; padding: 8px 0; }
@@ -522,7 +522,7 @@ a:focus-visible, summary:focus-visible {
       linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.54) 12%, rgba(249,238,226,0) 31%, transparent 72%, rgba(249,238,226,.28) 88%, var(--cream) 100%),
       linear-gradient(to right, rgba(249,238,226,.94) 0%, rgba(249,238,226,.78) 30%, rgba(249,238,226,.44) 54%, rgba(249,238,226,.08) 76%, transparent 100%),
       url("yoga-assets/mobile-hero.png");
-    background-position: center, center, center 30%;
+    background-position: center, center, center 36%;
     background-size: 100% 100%, 100% 100%, cover;
     background-repeat: no-repeat;
   }
