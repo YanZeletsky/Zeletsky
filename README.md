@@ -16,4 +16,8 @@
 - `js/app-state.js`, `js/events.js` — состояние и обработчики интерфейса.
 - `images/art/`, `images/projects/` — локальные изображения.
 
+## Отдельные сайты в портфолио
+
+- `yoga-travel-life/` — самостоятельная полноэкранная версия сайта Yoga Travel Life. GitHub Pages публикует её по адресу `/Zeletsky/yoga-travel-life/`. Карточка и описание кейса находятся в `data/categories.js`, `data/projects.js` и `data/case-summaries.js`.
+
 Скрипты подключаются как обычные JavaScript-файлы: они разделяют общий контекст, поэтому порядок `<script>` в `index.html` важен. Веб-шрифты Google и внешние ссылки требуют интернет; остальные изображения хранятся в проекте.

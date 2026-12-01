@@ -1,0 +1,114 @@
+/* Travel page: same warm palette, type and container grid as Home and Yoga. */
+.travel-container { width: var(--page-width); max-width: 1600px; margin-inline: auto; }
+.travel-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(530px, 55vw, 760px);
+  display: flex;
+  align-items: flex-start;
+  margin-top: -1px;
+  background-image:
+    linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.78) 3%, transparent 16%, transparent 70%, var(--cream) 100%),
+    linear-gradient(to right, rgba(249,238,226,.98) 0%, rgba(249,238,226,.89) 19%, rgba(249,238,226,.46) 34%, transparent 54%),
+    url("yoga-assets/canvas-0.png");
+  background-position: center;
+  background-size: cover;
+}
+.travel-hero-content { width: var(--page-width); margin-inline: auto; padding: clamp(64px, 7vw, 110px) 0 100px; }
+.travel-hero h1 {
+  margin: 0 0 20px;
+  color: var(--green);
+  font-size: clamp(58px, 6.2vw, 92px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.travel-hero p { margin: 0; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.28; }
+.travel-sprig { display: block; width: clamp(100px, 13vw, 190px); height: 44px; opacity: .8; }
+.travel-sprig::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url("yoga-assets/botanical.png") center / 100% auto no-repeat;
+  content: "";
+}
+.travel-sprig-hero { position: absolute; bottom: 20px; left: 3%; transform: rotate(-15deg); }
+
+.travel-together {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: -12px;
+}
+.travel-feature {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: rgba(245,234,222,.84);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.travel-feature:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(38,53,35,.08); }
+.travel-feature > img { display: block; width: 100%; aspect-ratio: 2.16 / 1; object-fit: cover; }
+.travel-feature > div { padding: 8px clamp(18px, 2.1vw, 28px) 15px; }
+.travel-feature h2, .travel-trip h3 {
+  margin: 0 0 5px;
+  color: var(--green);
+  font-size: clamp(27px, 2.8vw, 40px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+}
+.travel-feature p, .travel-trip p { margin: 0; font-size: clamp(15px, 1.38vw, 19px); line-height: 1.32; }
+
+.travel-destinations { padding-block: clamp(30px, 3.2vw, 46px) 28px; }
+.travel-section-heading { display: flex; align-items: center; gap: 22px; margin-bottom: 24px; }
+.travel-section-heading h2 { flex: none; margin: 0; color: var(--green); font-size: clamp(34px, 4vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -.03em; }
+.travel-section-heading > span { flex: 1; height: 1px; background: var(--green-soft); opacity: .8; }
+.travel-section-heading > .travel-sprig { flex: none; width: 110px; height: 48px; }
+.travel-trip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.travel-trip { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--cream-card); }
+.travel-trip > img { display: block; width: 100%; aspect-ratio: 2.2 / 1; object-fit: cover; }
+.travel-trip > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 22px; }
+.travel-trip h3 { margin: 0; font-size: clamp(29px, 3vw, 42px); }
+.travel-trip a { flex: none; display: inline-flex; align-items: center; gap: 16px; padding: 8px 17px; border-radius: 30px; background: var(--green); color: white; font-size: 15px; transition: background .2s ease, transform .2s ease; }
+.travel-trip a:hover { background: #315a34; transform: translateX(2px); }
+.travel-trip a span { font-size: 20px; line-height: .8; }
+
+.travel-reviews { position: relative; isolation: isolate; overflow: hidden; padding: 8px 0 clamp(56px, 6vw, 85px); }
+.travel-reviews::before { position: absolute; z-index: -1; inset: -10% 0; background: url("yoga-assets/botanical.png") center / 100% 100% no-repeat; opacity: .3; content: ""; pointer-events: none; }
+.travel-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+.travel-review-grid blockquote { margin: 0; padding: clamp(20px, 2.1vw, 30px); border: 1px solid var(--line); border-radius: 15px; background: rgba(249,238,226,.8); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.36; }
+
+@media (max-width: 850px) {
+  .travel-feature h2 { font-size: clamp(24px, 3.2vw, 32px); }
+  .travel-feature p { font-size: 15px; }
+  .travel-trip > div { padding-inline: 16px; }
+}
+@media (max-width: 650px) {
+  .travel-hero { min-height: 690px; background-position: 61% center; background-image: linear-gradient(to bottom, rgba(249,238,226,.9) 0%, rgba(249,238,226,.4) 35%, transparent 55%, var(--cream) 100%), url("yoga-assets/canvas-0.png"); }
+  .travel-hero-content { padding: 45px 0 100px; }
+  .travel-hero h1 { max-width: 330px; font-size: clamp(54px, 12vw, 72px); }
+  .travel-hero p { max-width: 300px; font-size: 17px; }
+  .travel-wide { display: none; }
+  .travel-sprig-hero { bottom: 11px; left: 4%; }
+  .travel-together { grid-template-columns: 1fr; gap: 14px; margin-top: -8px; }
+  .travel-feature > img { aspect-ratio: 2.16 / 1; }
+  .travel-feature > div { padding: 9px 16px 15px; }
+  .travel-feature h2 { font-size: clamp(23px, 6vw, 30px); }
+  .travel-feature p { font-size: 15px; }
+  .travel-destinations { padding-block: 36px 22px; }
+  .travel-section-heading { gap: 12px; margin-bottom: 18px; }
+  .travel-section-heading h2 { font-size: clamp(29px, 8vw, 38px); }
+  .travel-section-heading > .travel-sprig { width: 54px; }
+  .travel-trip-grid { grid-template-columns: 1fr; gap: 14px; }
+  .travel-trip > img { aspect-ratio: 2.2 / 1; }
+  .travel-trip > div { min-height: 58px; padding: 7px 14px; }
+  .travel-trip h3 { font-size: 29px; }
+  .travel-trip a { padding: 8px 13px; font-size: 14px; }
+  .travel-reviews { padding: 22px 0 54px; }
+  .travel-review-grid { grid-template-columns: 1fr; gap: 12px; }
+  .travel-review-grid blockquote { padding: 18px; font-size: 16px; }
+  .travel-reviews::before { background-size: auto 100%; opacity: .24; }
+}

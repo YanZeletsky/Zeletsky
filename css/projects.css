@@ -416,11 +416,6 @@ body[data-view="mobile"] .case-detail #caseBack > span{display:inline;white-spac
 body[data-view="mobile"] .case-detail #caseBack:focus-visible{outline:2px solid #fff;outline-offset:3px}
 body[data-view="mobile"] .case-v1__prototype,body[data-view="mobile"] .case-v1__tab{touch-action:manipulation}
 body[data-view="mobile"] .case-detail--flowpay.case-detail--mobile-flowpay .case-detail__inner.case-v1{grid-template-rows:38px minmax(0,1fr)}
-
-/* A single Web project has no carousel to navigate. */
-body[data-screen="section"][data-section-id="dev"] .carousel-indicators{display:none!important}
-
-
 /* Play: same case-v1 layout as Web / UX/UI. Only the media is interactive. */
 .case-detail--soundfield .case-v1__cover{position:relative;isolation:isolate}
 .case-detail--soundfield .case-v1__visual{flex-direction:column;justify-content:center;gap:12px}

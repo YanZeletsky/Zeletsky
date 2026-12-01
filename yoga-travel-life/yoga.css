@@ -1,0 +1,461 @@
+:root {
+  --cream: #f9eee2;
+  --cream-card: #f5eade;
+  --green: #17381d;
+  --green-soft: #708365;
+  --ink: #161711;
+  --line: #e5d8c9;
+  --page-gutter: clamp(20px, 3.4vw, 64px);
+  --page-width: min(calc(100% - var(--page-gutter) - var(--page-gutter)), 1600px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--green-soft);
+  outline-offset: 4px;
+}
+[hidden] { display: none !important; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  z-index: 20;
+  padding: 10px 14px;
+  background: white;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* Shared header */
+.header {
+  position: relative;
+  z-index: 5;
+  width: var(--page-width);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 70px);
+  margin-inline: auto;
+  background: var(--cream);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #102818;
+  white-space: nowrap;
+  font-size: 24px;
+}
+.brand-symbol {
+  display: block;
+  flex: none;
+  width: 62px;
+  height: 44px;
+  object-fit: contain;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 48px);
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.nav a, .footer-nav a {
+  border-bottom: 1px solid transparent;
+  padding: 10px 0 8px;
+  transition: border-color .2s ease;
+}
+.nav a[aria-current="page"], .footer-nav a[aria-current="page"] {
+  border-bottom-color: currentColor;
+}
+.nav a:not([aria-current="page"]):hover,
+.nav a:not([aria-current="page"]):focus-visible,
+.footer-nav a:not([aria-current="page"]):hover,
+.footer-nav a:not([aria-current="page"]):focus-visible {
+  border-bottom: 1px dashed currentColor;
+}
+
+/* Home page */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(530px, 55vw, 760px);
+  display: flex;
+  align-items: flex-start;
+  margin-top: -1px;
+  background-image:
+    linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.78) 3%, transparent 16%, transparent 70%, var(--cream) 100%),
+    linear-gradient(to right, rgba(249,238,226,.98) 0%, rgba(249,238,226,.89) 19%, rgba(249,238,226,.46) 34%, transparent 54%),
+    url("yoga-assets/canvas-0.png");
+  background-position: center;
+  background-size: cover;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: var(--page-width);
+  margin-inline: auto;
+  padding: clamp(64px, 7vw, 110px) 0 100px;
+}
+.hero h1 {
+  margin: 0 0 24px;
+  color: var(--green);
+  font-size: clamp(54px, 6.3vw, 96px);
+  font-weight: 400;
+  line-height: .99;
+  letter-spacing: -.035em;
+}
+.hero p {
+  max-width: 560px;
+  margin: 0;
+  font-size: clamp(17px, 1.8vw, 24px);
+  line-height: 1.25;
+}
+
+.directions {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: var(--page-width);
+  margin: 0 auto;
+  padding-top: 10px;
+}
+.direction {
+  display: grid;
+  grid-template-columns: 53% 47%;
+  height: clamp(220px, 23vw, 340px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--cream-card);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.direction:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(38,53,35,.08);
+}
+.direction > img { width: 100%; height: 100%; object-fit: cover; }
+.direction-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 2.3vw, 36px);
+}
+.direction-copy strong {
+  margin-bottom: 14px;
+  color: var(--green);
+  font-size: clamp(28px, 3.2vw, 46px);
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+.direction-copy > span { font-size: clamp(15px, 1.45vw, 20px); line-height: 1.24; }
+.direction i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: auto;
+  align-self: flex-end;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  font-size: 22px;
+  font-style: normal;
+}
+
+.about {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(80px, 8vw, 110px) 0 45px;
+  background: var(--cream);
+}
+.about::before {
+  position: absolute;
+  z-index: 1;
+  top: -20px;
+  right: 0;
+  left: 0;
+  height: 125px;
+  background: linear-gradient(to bottom, var(--cream), rgba(249,238,226,.7) 32%, transparent);
+  filter: blur(14px);
+  content: "";
+  pointer-events: none;
+}
+.about::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("yoga-assets/botanical.png") center / 100% 100% no-repeat;
+  opacity: .45;
+  content: "";
+  pointer-events: none;
+}
+.about-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: var(--page-width);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr);
+  align-items: center;
+  gap: 3%;
+  margin: auto;
+}
+.about-copy { position: relative; z-index: 1; }
+.about h2 {
+  margin: 0 0 24px;
+  color: var(--green);
+  font-size: clamp(36px, 4.45vw, 56px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.about p { margin: 0; font-size: clamp(16px, 1.55vw, 20px); line-height: 1.25; }
+.rule { display: block; width: 60px; height: 1px; margin: 25px 0 16px; background: #274b29; }
+.about p.signature { font-size: 18px; font-style: italic; }
+.mandala {
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+  mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,.55) 8%, #000 25%);
+}
+
+/* Yoga page: one grid shared by every section and its cards. */
+.yoga-container { width: var(--page-width); max-width: 1600px; margin-inline: auto; }
+.yoga-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(530px, 55vw, 760px);
+  margin-top: -1px;
+  background-image:
+    linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.78) 3%, transparent 16%, transparent 70%, var(--cream) 100%),
+    linear-gradient(to right, rgba(249,238,226,.98) 0%, rgba(249,238,226,.89) 19%, rgba(249,238,226,.46) 34%, transparent 54%),
+    url("yoga-assets/canvas-0.png");
+  background-position: center;
+  background-size: cover;
+}
+.yoga-hero-content { width: var(--page-width); margin-inline: auto; padding: clamp(64px, 7vw, 110px) 0 80px; }
+.yoga-hero h1 {
+  margin: 0 0 20px;
+  color: var(--green);
+  font-size: clamp(64px, 8vw, 112px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+.yoga-hero p { max-width: 500px; margin: 0; font-size: clamp(18px, 1.8vw, 24px); line-height: 1.3; }
+.yoga-section { padding: clamp(28px, 4vw, 54px) 0; }
+.yoga-section h2 {
+  margin: 0 0 24px;
+  color: var(--green);
+  font-size: clamp(30px, 3.8vw, 52px);
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+.yoga-section h3 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.yoga-section p { margin: 0; font-size: 16px; line-height: 1.45; }
+.yoga-features, .yoga-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.yoga-feature, .yoga-plan {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--cream-card);
+}
+.yoga-feature {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  min-height: 185px;
+}
+.yoga-feature img { width: 100%; height: 100%; min-height: 185px; object-fit: cover; }
+.yoga-feature img.teacher-image { object-position: 72% center; }
+.yoga-feature > div { padding: clamp(14px, 1.8vw, 22px); }
+
+.practice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 28px;
+}
+.practice-copy p + p { margin-top: 14px; }
+.practice-preview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 7;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #d6d9c7;
+}
+.practice-preview > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.practice-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  background: rgba(23,56,29,.92);
+  color: white;
+  font: 20px/1 Arial, sans-serif;
+}
+.practice-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 16px 11px;
+  background: linear-gradient(transparent, rgba(0,0,0,.68));
+  color: white;
+  font: 13px/1 Arial, sans-serif;
+  pointer-events: none;
+}
+.practice-progress { height: 3px; flex: 1; border-radius: 3px; background: rgba(255,255,255,.68); }
+
+.yoga-plan { display: flex; flex-direction: column; }
+.yoga-plan > img { display: block; width: 100%; height: clamp(135px, 14vw, 185px); object-fit: cover; }
+.yoga-plan > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px; }
+.yoga-plan strong { color: var(--green); font-size: 24px; font-weight: 400; }
+.yoga-plan a { margin-top: auto; color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+.yoga-note { margin-top: 12px !important; font-size: 14px !important; }
+
+.yoga-faq {
+  position: relative;
+  isolation: isolate;
+  background: var(--cream);
+}
+.yoga-faq::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("yoga-assets/botanical.png") center / cover no-repeat;
+  opacity: .32;
+  content: "";
+  pointer-events: none;
+}
+.faq-list {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(249,238,226,.9);
+}
+.faq-list details + details { border-top: 1px solid var(--line); }
+.faq-list summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 17px;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { color: var(--green); content: "+"; font-size: 22px; line-height: 1; }
+.faq-list details[open] summary::after { content: "−"; }
+.faq-list details p { padding: 0 20px 20px; }
+.faq-list a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Shared footer */
+.footer { padding: 27px 0; background: #1d3a20; color: white; }
+.footer-inner { display: flex; align-items: center; gap: 5%; width: var(--page-width); max-width: 1600px; margin: auto; }
+.brand-footer { padding-right: 5%; border-right: 1px solid #a8b6a3; color: white; }
+.brand-footer .brand-symbol { filter: brightness(0) invert(1); }
+.footer-nav { display: flex; gap: 40px; font-size: 15px; }
+.social { display: flex; gap: 18px; margin-left: auto; }
+.social a { display: grid; place-items: center; }
+.social svg { width: 22px; height: 22px; fill: currentColor; }
+
+.view-enter { animation: view-enter .28s ease both; }
+@keyframes view-enter { from { opacity: .5; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 850px) {
+  .header { gap: 16px; }
+  .nav { gap: 15px; }
+  .brand { font-size: 19px; }
+  .brand-symbol { width: 48px; height: 36px; }
+  .direction-copy { padding: 16px; }
+  .direction-copy > span { font-size: 15px; }
+  .about h2 { white-space: normal; }
+  .footer-nav { gap: 20px; }
+  .yoga-feature { grid-template-columns: 38% minmax(0, 1fr); }
+  .yoga-feature > div { padding: 14px; }
+  .practice-layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: 20px; }
+}
+
+@media (max-width: 650px) {
+  .header { min-height: 65px; flex-wrap: wrap; gap: 9px; padding: 10px 0; }
+  .brand { font-size: 19px; }
+  .brand-symbol { width: 42px; height: 32px; }
+  .nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; overflow-x: auto; font-size: 13px; }
+  .nav a { padding: 5px 0; }
+  .hero { min-height: 690px; background-position: 61% center; background-image: linear-gradient(to bottom, rgba(249,238,226,.9) 0%, rgba(249,238,226,.4) 35%, transparent 55%, var(--cream) 100%), url("yoga-assets/canvas-0.png"); }
+  .hero-inner { padding: 45px 0 100px; }
+  .hero h1 { font-size: clamp(48px, 11vw, 68px); }
+  .hero p { max-width: 320px; font-size: 17px; }
+  .wide { display: none; }
+  .directions { grid-template-columns: 1fr; gap: 14px; }
+  .direction { height: 210px; }
+  .direction strong { font-size: 30px; }
+  .direction-copy > span { font-size: 15px; }
+  .about { padding: 75px 0 45px; }
+  .about::after { background-size: auto 100%; opacity: .3; }
+  .about-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; }
+  .about h2 { font-size: 39px; }
+  .about p { font-size: 17px; }
+  .mandala { width: 76%; max-width: 340px; align-self: center; }
+  .footer-inner { align-items: flex-start; flex-wrap: wrap; gap: 20px 24px; }
+  .brand-footer { width: 100%; padding: 0; border: 0; }
+  .footer-nav { flex-wrap: wrap; gap: 15px 25px; }
+  .social { margin: 0 0 0 auto; }
+  .yoga-hero { min-height: 690px; background-position: 61% center; background-image: linear-gradient(to bottom, rgba(249,238,226,.9) 0%, rgba(249,238,226,.4) 35%, transparent 55%, var(--cream) 100%), url("yoga-assets/canvas-0.png"); }
+  .yoga-hero-content { padding: 45px 0 100px; }
+  .yoga-hero h1 { font-size: clamp(54px, 12vw, 72px); }
+  .yoga-hero p { max-width: 320px; font-size: 17px; }
+  .yoga-section { padding: 34px 0; }
+  .yoga-section h2 { margin-bottom: 18px; font-size: clamp(29px, 8vw, 38px); }
+  .yoga-features, .yoga-plans { grid-template-columns: 1fr; gap: 14px; }
+  .yoga-feature { min-height: 165px; grid-template-columns: 38% minmax(0, 1fr); }
+  .yoga-feature img { min-height: 165px; }
+  .yoga-feature img.teacher-image { object-position: 72% center; }
+  .yoga-feature > div { padding: 16px; }
+  .yoga-feature h3 { font-size: 20px; }
+  .yoga-feature p { font-size: 15px; }
+  .practice-layout { grid-template-columns: 1fr; gap: 16px; }
+  .practice-copy p { font-size: 16px; }
+  .practice-preview { aspect-ratio: 16 / 9; }
+  .practice-play { width: 50px; height: 50px; }
+  .yoga-plan > img { height: 175px; }
+  .yoga-plan > div { min-height: 175px; padding: 18px; }
+  .faq-list summary { padding: 16px; font-size: 16px; }
+  .faq-list details p { padding: 0 16px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
