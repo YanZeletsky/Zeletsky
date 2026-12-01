@@ -413,10 +413,6 @@ a:focus-visible, summary:focus-visible {
   .brand-symbol { width: 42px; height: 32px; }
   .nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; overflow-x: auto; font-size: 13px; }
   .nav a { padding: 5px 0; }
-  .hero { min-height: 690px; background-position: 61% center; background-image: linear-gradient(to bottom, rgba(249,238,226,.9) 0%, rgba(249,238,226,.4) 35%, transparent 55%, var(--cream) 100%), url("yoga-assets/canvas-0.png"); }
-  .hero-inner { padding: 45px 0 100px; }
-  .hero h1 { font-size: clamp(48px, 11vw, 68px); }
-  .hero p { max-width: 320px; font-size: 17px; }
   .wide { display: none; }
   .directions { grid-template-columns: 1fr; gap: 14px; }
   .direction { height: 210px; }
@@ -432,10 +428,6 @@ a:focus-visible, summary:focus-visible {
   .brand-footer { width: 100%; padding: 0; border: 0; }
   .footer-nav { flex-wrap: wrap; gap: 15px 25px; }
   .social { margin: 0 0 0 auto; }
-  .yoga-hero { min-height: 690px; background-position: 61% center; background-image: linear-gradient(to bottom, rgba(249,238,226,.9) 0%, rgba(249,238,226,.4) 35%, transparent 55%, var(--cream) 100%), url("yoga-assets/canvas-0.png"); }
-  .yoga-hero-content { padding: 45px 0 100px; }
-  .yoga-hero h1 { font-size: clamp(54px, 12vw, 72px); }
-  .yoga-hero p { max-width: 320px; font-size: 17px; }
   .yoga-section { padding: 34px 0; }
   .yoga-section h2 { margin-bottom: 18px; font-size: clamp(29px, 8vw, 38px); }
   .yoga-features, .yoga-plans { grid-template-columns: 1fr; gap: 14px; }
@@ -458,6 +450,10 @@ a:focus-visible, summary:focus-visible {
 /* A composed phone layout for the landing page. */
   .menu-toggle { display: none; }
 @media (max-width: 650px) {
+  :root {
+    --mobile-hero-height: clamp(320px, 85vw, 360px);
+    --mobile-section-gap: 30px;
+  }
   .header { position: relative; z-index: 20; min-height: 60px; flex-wrap: nowrap; gap: 12px; padding: 8px 0; }
   .header .brand { gap: 8px; font-size: 18px; }
   .header .brand-symbol { width: 40px; height: 32px; }
@@ -517,8 +513,8 @@ a:focus-visible, summary:focus-visible {
   .header .nav a[aria-current="page"] { background: rgba(112,131,101,.12); }
   .header .nav a:not([aria-current="page"]):hover, .header .nav a:not([aria-current="page"]):focus-visible { border: 0; background: rgba(112,131,101,.1); }
 
-  .hero {
-    min-height: clamp(520px, 140vw, 570px);
+  .hero, .yoga-hero {
+    min-height: var(--mobile-hero-height);
     padding-bottom: 0;
     overflow: hidden;
     background-color: var(--cream);
@@ -526,15 +522,16 @@ a:focus-visible, summary:focus-visible {
       linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.54) 12%, rgba(249,238,226,0) 31%, transparent 72%, rgba(249,238,226,.28) 88%, var(--cream) 100%),
       linear-gradient(to right, rgba(249,238,226,.94) 0%, rgba(249,238,226,.78) 30%, rgba(249,238,226,.44) 54%, rgba(249,238,226,.08) 76%, transparent 100%),
       url("yoga-assets/mobile-hero.png");
-    background-position: center, center, center top;
+    background-position: center, center, center 30%;
     background-size: 100% 100%, 100% 100%, cover;
     background-repeat: no-repeat;
   }
+  .hero { display: block; }
   .hero::before, .hero::after { display: none; }
   .hero-inner { z-index: 1; padding: 30px 0 0; }
   .hero h1 { max-width: 285px; margin-bottom: 15px; font-size: clamp(39px, 10.1vw, 44px); line-height: 1.02; letter-spacing: -.045em; }
   .hero p { max-width: 265px; font-size: 15px; line-height: 1.38; }
-  .directions { grid-template-columns: minmax(0,1fr); gap: 15px; margin-top: -19px; padding-top: 0; }
+  .directions { grid-template-columns: minmax(0,1fr); gap: 15px; margin: var(--mobile-section-gap) auto 0; padding-top: 0; }
   .direction {
     position: relative;
     display: block;
@@ -587,21 +584,10 @@ a:focus-visible, summary:focus-visible {
   .social svg { width: 20px; height: 20px; }
 
   /* Match the Yoga hero to the mobile home composition. */
-  .yoga-hero {
-    min-height: clamp(520px, 140vw, 570px);
-    background-color: var(--cream);
-    background-image:
-      linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.54) 12%, rgba(249,238,226,0) 31%, transparent 72%, rgba(249,238,226,.28) 88%, var(--cream) 100%),
-      linear-gradient(to right, rgba(249,238,226,.94) 0%, rgba(249,238,226,.78) 30%, rgba(249,238,226,.44) 54%, rgba(249,238,226,.08) 76%, transparent 100%),
-      url("yoga-assets/mobile-hero.png");
-    background-position: center, center, center top;
-    background-size: 100% 100%, 100% 100%, cover;
-    background-repeat: no-repeat;
-  }
   .yoga-hero-content { position: relative; z-index: 1; padding: 30px 0 0; }
   .yoga-hero h1 { margin-bottom: 15px; font-size: clamp(39px, 10.1vw, 44px); line-height: 1.02; letter-spacing: -.045em; }
   .yoga-hero p { max-width: 265px; font-size: 15px; line-height: 1.38; }
-  .yoga-section { padding: 30px 0; }
+  .yoga-section { padding: var(--mobile-section-gap) 0; }
   .yoga-section h2 { margin-bottom: 16px; font-size: clamp(26px, 7.3vw, 31px); line-height: 1.12; }
   .yoga-features, .yoga-plans {
     display: flex;
