@@ -523,17 +523,17 @@ a:focus-visible, summary:focus-visible {
     overflow: hidden;
     background-color: var(--cream);
     background-image:
-      linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.56) 13%, rgba(249,238,226,0) 34%, transparent 68%, rgba(249,238,226,.34) 86%, var(--cream) 100%),
-      linear-gradient(to right, rgba(249,238,226,.98) 0%, rgba(249,238,226,.9) 26%, rgba(249,238,226,.62) 48%, rgba(249,238,226,.16) 72%, transparent 100%),
-      url("yoga-assets/canvas-0.png");
-    background-position: center, center, 61% 0%;
-    background-size: 100% 100%, 100% 100%, auto 116%;
+      linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.54) 12%, rgba(249,238,226,0) 31%, transparent 72%, rgba(249,238,226,.28) 88%, var(--cream) 100%),
+      linear-gradient(to right, rgba(249,238,226,.94) 0%, rgba(249,238,226,.78) 30%, rgba(249,238,226,.44) 54%, rgba(249,238,226,.08) 76%, transparent 100%),
+      url("yoga-assets/mobile-hero.png");
+    background-position: center, center, center top;
+    background-size: 100% 100%, 100% 100%, cover;
     background-repeat: no-repeat;
   }
   .hero::before, .hero::after { display: none; }
   .hero-inner { z-index: 1; padding: 30px 0 0; }
-  .hero h1 { max-width: 310px; margin-bottom: 15px; font-size: clamp(37px, 9.5vw, 42px); line-height: 1.02; letter-spacing: -.045em; }
-  .hero p { max-width: 285px; font-size: 16px; line-height: 1.38; }
+  .hero h1 { max-width: 285px; margin-bottom: 15px; font-size: clamp(39px, 10.1vw, 44px); line-height: 1.02; letter-spacing: -.045em; }
+  .hero p { max-width: 265px; font-size: 15px; line-height: 1.38; }
   .directions { grid-template-columns: minmax(0,1fr); gap: 15px; margin-top: -19px; padding-top: 0; }
   .direction {
     position: relative;
