@@ -518,40 +518,22 @@ a:focus-visible, summary:focus-visible {
   .header .nav a:not([aria-current="page"]):hover, .header .nav a:not([aria-current="page"]):focus-visible { border: 0; background: rgba(112,131,101,.1); }
 
   .hero {
-    min-height: 0;
-    padding-bottom: clamp(260px, 70vw, 300px);
+    min-height: clamp(520px, 140vw, 570px);
+    padding-bottom: 0;
     overflow: hidden;
     background-color: var(--cream);
-    background-image: none;
+    background-image:
+      linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.56) 13%, rgba(249,238,226,0) 34%, transparent 68%, rgba(249,238,226,.34) 86%, var(--cream) 100%),
+      linear-gradient(to right, rgba(249,238,226,.98) 0%, rgba(249,238,226,.9) 26%, rgba(249,238,226,.62) 48%, rgba(249,238,226,.16) 72%, transparent 100%),
+      url("yoga-assets/canvas-0.png");
+    background-position: center, center, 61% 0%;
+    background-size: 100% 100%, 100% 100%, auto 116%;
+    background-repeat: no-repeat;
   }
-  .hero::after {
-    position: absolute;
-    z-index: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: clamp(260px, 70vw, 300px);
-    background-image: linear-gradient(to bottom, transparent 70%, var(--cream) 100%), url("yoga-assets/canvas-0.png");
-    background-position: center, 64% 46%;
-    background-size: 100% 100%, cover;
-    content: "";
-    pointer-events: none;
-  }
-  .hero::before {
-    position: absolute;
-    z-index: 1;
-    right: 0;
-    bottom: clamp(210px, 60vw, 250px);
-    left: 0;
-    height: 100px;
-    background: linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.76) 44%, rgba(249,238,226,0) 100%);
-    filter: blur(12px);
-    content: "";
-    pointer-events: none;
-  }
-  .hero-inner { z-index: 2; padding: 30px 0 16px; }
-  .hero h1 { margin-bottom: 15px; font-size: clamp(40px, 10.8vw, 47px); line-height: 1.02; letter-spacing: -.045em; }
-  .hero p { max-width: 315px; font-size: 16px; line-height: 1.38; }
+  .hero::before, .hero::after { display: none; }
+  .hero-inner { z-index: 1; padding: 30px 0 0; }
+  .hero h1 { max-width: 310px; margin-bottom: 15px; font-size: clamp(37px, 9.5vw, 42px); line-height: 1.02; letter-spacing: -.045em; }
+  .hero p { max-width: 285px; font-size: 16px; line-height: 1.38; }
   .directions { grid-template-columns: minmax(0,1fr); gap: 15px; margin-top: -19px; padding-top: 0; }
   .direction {
     position: relative;
