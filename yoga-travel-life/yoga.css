@@ -469,24 +469,24 @@ a:focus-visible, summary:focus-visible {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 3px;
     width: 40px;
     height: 40px;
     margin-left: auto;
     padding: 0;
-    border: 1px solid rgba(23,56,29,.22);
-    border-radius: 13px;
-    background: rgba(249,238,226,.72);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
     color: var(--green);
     cursor: pointer;
-    transition: background .2s ease, border-color .2s ease;
+    transition: color .2s ease;
   }
-  .menu-toggle:hover, .menu-toggle:focus-visible { border-color: var(--green-soft); background: rgba(255,255,255,.62); }
+  .menu-toggle:hover { color: var(--green-soft); }
   .menu-toggle:focus-visible { outline: 2px solid var(--green-soft); outline-offset: 3px; }
-  .menu-toggle span { display: block; width: 18px; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform .22s ease, opacity .18s ease; }
-  .menu-open .menu-toggle span:first-child { transform: translateY(6.5px) rotate(45deg); }
+  .menu-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: currentColor; transition: transform .22s ease, opacity .18s ease; }
+  .menu-open .menu-toggle span:first-child { transform: translateY(5px) rotate(45deg); }
   .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
-  .menu-open .menu-toggle span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
+  .menu-open .menu-toggle span:last-child { transform: translateY(-5px) rotate(-45deg); }
   .header .nav {
     position: absolute;
     top: calc(100% + 7px);
@@ -520,9 +520,9 @@ a:focus-visible, summary:focus-visible {
   .hero {
     min-height: clamp(570px, 148vw, 630px);
     background-color: var(--cream);
-    background-image: linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.98) 32%, rgba(249,238,226,.76) 42%, rgba(249,238,226,.1) 58%, rgba(249,238,226,0) 69%, var(--cream) 100%), url("yoga-assets/canvas-0.png");
-    background-position: center, 72% bottom;
-    background-size: 100% 100%, auto 52%;
+    background-image: linear-gradient(to bottom, rgba(249,238,226,.74) 0%, rgba(249,238,226,.48) 22%, rgba(249,238,226,.18) 43%, rgba(249,238,226,0) 66%, var(--cream) 100%), linear-gradient(to right, rgba(249,238,226,.78) 0%, rgba(249,238,226,.54) 38%, rgba(249,238,226,.12) 78%, transparent 100%), url("yoga-assets/canvas-0.png");
+    background-position: center, center, 75% center;
+    background-size: 100% 100%, 100% 100%, auto 95%;
     background-repeat: no-repeat;
   }
   .hero-inner { padding: 35px 0 0; }
@@ -544,14 +544,7 @@ a:focus-visible, summary:focus-visible {
   .direction > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .direction:first-child > img { object-position: 56% center; }
   .direction:nth-child(2) > img { object-position: 45% center; }
-  .direction::before {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    background: linear-gradient(to bottom, rgba(249,238,226,.38) 0%, rgba(249,238,226,0) 34%, rgba(249,238,226,.08) 55%, rgba(249,238,226,.58) 78%, rgba(249,238,226,.97) 100%);
-    content: "";
-    pointer-events: none;
-  }
+  .direction::before { display: none; }
   .direction-copy {
     position: absolute;
     z-index: 2;
@@ -560,12 +553,10 @@ a:focus-visible, summary:focus-visible {
     grid-template-columns: minmax(0,1fr) 40px;
     grid-template-areas: "title action" "description action";
     align-items: end;
-    gap: 6px 12px;
-    min-height: 54%;
-    padding: 36px 16px 16px;
-    background: linear-gradient(to bottom, rgba(249,238,226,0) 0%, rgba(249,238,226,.65) 28%, rgba(249,238,226,.9) 100%);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    gap: 5px 12px;
+    min-height: 0;
+    padding: 15px 16px 14px;
+    background: linear-gradient(to bottom, rgba(249,238,226,.58) 0%, rgba(249,238,226,.9) 22px, rgba(249,238,226,.96) 100%);
   }
   .direction-copy strong { grid-area: title; margin: 0; font-size: clamp(25px, 6.7vw, 29px); line-height: 1.05; letter-spacing: -.035em; white-space: nowrap; }
   .direction-copy > span { grid-area: description; max-width: none; font-size: 14px; line-height: 1.36; }
