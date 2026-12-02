@@ -445,6 +445,7 @@ body[data-view="mobile"] .case-detail--flowpay.case-detail--soundfield:not(.case
 .case-detail--soundfield .soundfield-frame iframe{display:block;position:absolute;top:0;left:0;width:1120px;height:830px;max-width:none;max-height:none;border:0;transform-origin:top left;opacity:0;pointer-events:none}
 .case-detail--soundfield .soundfield-frame iframe.is-active{opacity:1;pointer-events:auto}
 .case-detail--flowpay.case-detail--soundfield .case-v1__actions .case-v1__prototype{flex:0 0 calc((100% - 10px)/2);width:calc((100% - 10px)/2);box-sizing:border-box}
+@media (min-width:761px){body[data-view="desktop"] .case-detail--flowpay[data-case-id="3"] .case-v1__actions .case-v1__prototype{flex:0 0 calc((100% - 10px)/2);width:calc((100% - 10px)/2);box-sizing:border-box}}
 body[data-view="mobile"] .case-detail--flowpay.case-detail--soundfield .case-v1__actions .case-v1__prototype{min-width:140px;padding-left:12px;font-size:11px}
 body[data-view="mobile"] .case-detail--flowpay.case-detail--soundfield .case-v1__actions .case-v1__prototype span{width:34px;height:34px}
 .case-detail--soundfield .soundfield-launch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;width:100%;height:100%;padding:16px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
