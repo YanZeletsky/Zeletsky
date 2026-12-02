@@ -40,7 +40,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
-  margin-top: -12px;
+  margin-top: 0;
 }
 .travel-feature {
   overflow: hidden;
@@ -62,7 +62,7 @@
 }
 .travel-feature p, .travel-trip p { margin: 0; font-size: clamp(15px, 1.38vw, 19px); line-height: 1.32; }
 
-.travel-destinations { padding-block: clamp(30px, 3.2vw, 46px) 28px; }
+.travel-destinations { padding-block: 0; }
 .travel-section-heading { display: flex; align-items: center; gap: 22px; margin-bottom: 24px; }
 .travel-section-heading h2 { flex: none; margin: 0; color: var(--green); font-size: clamp(34px, 4vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -.03em; }
 .travel-section-heading > span { flex: 1; height: 1px; background: var(--green-soft); opacity: .8; }
@@ -76,7 +76,7 @@
 .travel-trip a:hover { background: #315a34; transform: translateX(2px); }
 .travel-trip a span { font-size: 20px; line-height: .8; }
 
-.travel-reviews { position: relative; isolation: isolate; overflow: hidden; padding: 8px 0 clamp(56px, 6vw, 85px); }
+.travel-reviews { position: relative; isolation: isolate; overflow: hidden; padding: 0; }
 .travel-reviews::before { position: absolute; z-index: -1; inset: -10% 0; background: url("yoga-assets/botanical.png") center / 100% 100% no-repeat; opacity: .3; content: ""; pointer-events: none; }
 .travel-review-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
 .travel-review-grid blockquote { margin: 0; padding: clamp(20px, 2.1vw, 30px); border: 1px solid var(--line); border-radius: 15px; background: rgba(249,238,226,.8); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.36; }
@@ -105,7 +105,7 @@
     display: flex;
     gap: 12px;
     width: calc(100% - var(--page-gutter));
-    margin: var(--mobile-section-gap) 0 0 var(--page-gutter);
+    margin: 0 0 0 var(--page-gutter);
     padding-right: var(--page-gutter);
     overflow-x: auto;
     overscroll-behavior-inline: contain;
@@ -120,7 +120,7 @@
   .travel-feature > div { padding: 9px 16px 15px; }
   .travel-feature h2 { font-size: clamp(23px, 6vw, 30px); }
   .travel-feature p { font-size: 15px; }
-  .travel-destinations { padding-block: 36px 22px; }
+  .travel-destinations { padding-block: 0; }
   .travel-section-heading { gap: 12px; margin-bottom: 18px; }
   .travel-section-heading h2 { font-size: clamp(29px, 8vw, 38px); }
   .travel-section-heading > .travel-sprig { width: 54px; }
@@ -129,7 +129,7 @@
   .travel-trip > div { min-height: 58px; padding: 7px 14px; }
   .travel-trip h3 { font-size: 29px; }
   .travel-trip a { padding: 8px 13px; font-size: 14px; }
-  .travel-reviews { padding: 22px 0 54px; }
+  .travel-reviews { padding: 0; }
   .travel-review-grid {
     display: flex;
     gap: 12px;
