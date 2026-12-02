@@ -453,6 +453,11 @@ a:focus-visible, summary:focus-visible {
   :root {
     --mobile-hero-height: clamp(320px, 84vw, 360px);
     --mobile-section-gap: 30px;
+    --mobile-hero-background:
+      linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.54) 12%, rgba(249,238,226,0) 31%, transparent 72%, rgba(249,238,226,.28) 88%, var(--cream) 100%),
+      linear-gradient(to right, rgba(249,238,226,.94) 0%, rgba(249,238,226,.78) 30%, rgba(249,238,226,.44) 54%, rgba(249,238,226,.08) 76%, transparent 100%),
+      url("yoga-assets/mobile-hero.png");
+    --mobile-hero-position: center, center, center 53%;
   }
   .header { position: relative; z-index: 20; min-height: 60px; flex-wrap: nowrap; gap: 12px; padding: 8px 0; }
   .header .brand { gap: 8px; font-size: 18px; }
@@ -518,11 +523,8 @@ a:focus-visible, summary:focus-visible {
     padding-bottom: 0;
     overflow: hidden;
     background-color: var(--cream);
-    background-image:
-      linear-gradient(to bottom, var(--cream) 0%, rgba(249,238,226,.54) 12%, rgba(249,238,226,0) 31%, transparent 72%, rgba(249,238,226,.28) 88%, var(--cream) 100%),
-      linear-gradient(to right, rgba(249,238,226,.94) 0%, rgba(249,238,226,.78) 30%, rgba(249,238,226,.44) 54%, rgba(249,238,226,.08) 76%, transparent 100%),
-      url("yoga-assets/mobile-hero.png");
-    background-position: center, center, center 53%;
+    background-image: var(--mobile-hero-background);
+    background-position: var(--mobile-hero-position);
     background-size: 100% 100%, 100% 100%, cover;
     background-repeat: no-repeat;
   }
@@ -598,10 +600,11 @@ a:focus-visible, summary:focus-visible {
     overscroll-behavior-inline: contain;
     scroll-padding-inline: 1px;
     scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(23,56,29,.35) transparent;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
   }
+  .yoga-features::-webkit-scrollbar, .yoga-plans::-webkit-scrollbar { display: none; }
   .yoga-feature { display: flex; flex-direction: column; min-height: 0; }
   .yoga-feature, .yoga-plan { flex: 0 0 84%; scroll-snap-align: start; }
   .yoga-feature img { width: 100%; height: auto; min-height: 0; aspect-ratio: 1.58; object-fit: cover; object-position: center; }
