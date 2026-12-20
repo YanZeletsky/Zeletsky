@@ -684,10 +684,11 @@ html.pc-prototype-open{overflow:hidden;overscroll-behavior:none}
 .pc-prototype{position:fixed;inset:0;box-sizing:border-box;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;background:#d3ded2;color:#182b2f;overscroll-behavior:none}
 .pc-prototype[open]{display:flex;flex-direction:column}
 .pc-prototype::backdrop{background:#152c26}
-/* The return-to-case action is separate from the app's local Back button. */
-#field-demo .pc-prototype .p4-nav{grid-template-columns:repeat(5,minmax(44px,1fr));min-width:calc(228px + 4 * var(--nav-gap));flex-basis:276px}
-#field-demo .pc-prototype .p4-nav-marker{width:calc((100% - 8px - 4 * var(--nav-gap)) / 5)}
-#field-demo .pc-prototype .pc-prototype-exit{color:#40566d}
+/* Restore the four-item menu; the portfolio exit is an independent left control. */
+@container(max-width:365px){
+ [data-ui=workspace] .p4-nav-dock:has(.pc-prototype-exit + [data-p4="back"]){gap:6px}
+ [data-ui=workspace] .p4-nav-dock:has(.pc-prototype-exit + [data-p4="back"]) .place-back{width:44px}
+}
 .pc-prototype-body{flex:1;min-height:0;display:grid;place-items:center;padding:clamp(8px,2vh,20px)}
 #field-demo .pc-prototype #workspace-demo{width:min(100%,460px);max-width:none;height:100%;min-height:0;margin:0;border:6px solid #202a35;border-radius:26px;box-shadow:0 12px 32px #20343240;container-type:inline-size}
 @media(max-width:760px){
@@ -1327,11 +1328,12 @@ function bottomNav(tabs,active){
  const canBack=stack.length>0||cur.k!=='home', inert=dialog?'inert':'';
  const glyph={a:'dockCheck',menu:'dockMenu'};
  return '<div class="p4-nav-dock" '+inert+'>'+
+ '<button type="button" class="place-back pc-prototype-exit" data-p4="prototype-exit" aria-label="Вернуться в кейс" title="Вернуться в кейс">'+ico('dockExit')+'</button>'+
  (canBack?'<button type="button" class="place-back" data-p4="back" aria-label="Назад">'+ico('dockBack')+'</button>':'')+
  '<nav class="p4-nav" aria-label="Разделы приложения"><span class="p4-nav-marker" aria-hidden="true"></span>'+tabs.map(k=>{
  const label=role===1&&k==='works'?'Мои работы':AREAS[k][0];
  return '<button type="button" data-p4="nav:'+k+'" aria-label="'+label+'" '+(active===k?'aria-current="page"':'')+'>'+ico(glyph[k]||areaIcon(k))+'</button>';
- }).join('')+'<button type="button" class="pc-prototype-exit" data-p4="prototype-exit" aria-label="Вернуться в кейс" title="Вернуться в кейс">'+ico('dockExit')+'</button></nav></div>';
+ }).join('')+'</nav></div>';
 }
 const sizeFloatingDock=(dock)=>dock.parentElement?.style.setProperty('--p4-float-height',dock.offsetHeight+'px');
 const floatingDockObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(({target})=>sizeFloatingDock(target))):null;
@@ -1463,8 +1465,8 @@ function updateFloatingMenu(dock,nextDock){
  }
  const bar=$('.p4-nav-dock',dock);
  bar.inert=$('.p4-nav-dock',nextDock).inert;
- const oldBack=$('.place-back',bar), nextBack=$('.place-back',nextDock);
- if(!oldBack&&nextBack)bar.prepend(nextBack);else if(oldBack&&!nextBack)oldBack.remove();
+ const oldBack=$('[data-p4="back"]',bar), nextBack=$('[data-p4="back"]',nextDock);
+ if(!oldBack&&nextBack)$('[data-p4="prototype-exit"]',bar).after(nextBack);else if(oldBack&&!nextBack)oldBack.remove();
  const actions=$('.place-actions',dock), nextActions=$('.place-actions',nextDock);
  if(actions&&nextActions){if(actions.outerHTML!==nextActions.outerHTML)actions.replaceWith(nextActions);}
  else if(actions)actions.remove();else if(nextActions)dock.prepend(nextActions);
