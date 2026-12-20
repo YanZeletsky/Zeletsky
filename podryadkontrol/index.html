@@ -670,29 +670,31 @@
 .hero-board{background:#152a2c;min-height:540px}
 .hero-board>.case-hero-screens{width:100%;height:auto;display:block}
 @media(max-width:760px){.hero-board{min-height:0;padding:31px 0 34px}}
-/* Scale the whole 360 × 800 phone, not just its viewport. */
-.mobile-demo-next{display:none}
-@media (max-width:760px){
- #field-demo .p4-layout{padding-block-end:20px;gap:14px}
- #field-demo #workspace-demo{
-   --demo-scale:.58;
-   width:100%;max-width:none;height:800px;min-height:0;
-   border:7px solid #202a35;border-radius:32px;
-   background:var(--pc-paper);box-shadow:0 12px 32px #20343240;
-   zoom:var(--demo-scale);scroll-margin-block:12svh 27svh;
- }
- #field-demo #workspace-demo>.p4-screen{overscroll-behavior-y:auto}
- .mobile-demo-next{display:block;margin:14px 0 0;padding-inline:4px;color:var(--muted);font-size:.875rem;line-height:1.55}
-}
-@media (max-width:760px) and (max-height:640px){#field-demo #workspace-demo{--demo-scale:.53}}
-@media (max-width:760px) and (max-height:540px){#field-demo #workspace-demo{--demo-scale:.43}}
-@media (max-width:760px) and (max-height:440px){#field-demo #workspace-demo{--demo-scale:.33}}
-@supports (zoom:calc(1px / 1px)){
- @media (max-width:760px){
-  #field-demo #workspace-demo{
-    --demo-scale:min(.78,calc(70svh / 800px),calc((100vw - 72px) / 360px));
-  }
- }
+/* Keep the case scrollable; launch the live app in one fullscreen dialog. */
+html.pc-prototype-open{overflow:hidden;overscroll-behavior:none}
+#field-demo .p4-layout{grid-template-columns:minmax(0,1fr);align-items:start;gap:22px;padding:clamp(16px,4vw,48px)}
+#field-demo .p4-guide{max-width:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,5vw,72px);align-items:start}
+#field-demo .p4-guide>:is(.p4-kicker,h3,p,.p4-roles){grid-column:1}
+#field-demo .p4-guide>.p4-guide-route{grid-area:1/2/span 3}
+#field-demo .p4-guide>.p4-trials{grid-area:4/2;margin:16px 0 0}
+#field-demo .p4-guide-foot{grid-column:1/-1}
+#field-demo .pc-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:10px 16px;border:0;border-radius:12px;background:#1f463c;color:#fff;text-align:left;font-weight:700}
+#field-demo .pc-launch:hover,#field-demo .pc-launch:focus-visible{background:#173a31}
+#field-demo .pc-launch>span{display:flex;gap:10px;align-items:center}
+.pc-prototype{position:fixed;inset:0;box-sizing:border-box;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;background:#d3ded2;color:#182b2f;overscroll-behavior:none}
+.pc-prototype[open]{display:flex;flex-direction:column}
+.pc-prototype::backdrop{background:#152c26}
+.pc-prototype-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;min-height:56px;padding:max(4px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));background:#f8faf8;border-bottom:1px solid #d5e1dc}
+.pc-prototype-bar strong{font-size:.875rem}
+.pc-prototype-bar button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #d6e0d9;border-radius:12px;background:#fff;color:#28463f}
+.pc-prototype-bar button:hover{background:#e8f0ea}
+.pc-prototype-body{flex:1;min-height:0;display:grid;place-items:center;padding:clamp(8px,2vh,20px)}
+#field-demo .pc-prototype #workspace-demo{width:min(100%,460px);max-width:none;height:100%;min-height:0;margin:0;border:6px solid #202a35;border-radius:26px;box-shadow:0 12px 32px #20343240;container-type:inline-size}
+@media(max-width:760px){
+ #field-demo .p4-guide{display:block}
+ #field-demo .p4-guide>.p4-trials{margin:var(--s5) 0 0}
+ .pc-prototype-body{padding:0 0 env(safe-area-inset-bottom);background:#f4f6f8}
+ #field-demo .pc-prototype #workspace-demo{width:100%;border:0;border-radius:0;box-shadow:none}
 }
 </style></head><body>
 <div class="wrap">
@@ -700,7 +702,7 @@
 <a class="case-return" href="../#uxui-podryadkontrol"><span aria-hidden="true">←</span> Портфолио / UX/UI</a>
 <main>
 <section class="hero" aria-labelledby="main-title">
- <div class="hero-copy"><span class="kicker mono">ПодрядКонтрол · B2B</span><h1 id="main-title"><em>ПодрядКонтрол</em></h1><p>Мобильная адаптация системы строительного контроля. Сводка объектов, замечания и приёмка работ.</p><div class="actions"><a class="pill" href="#demo">Посмотреть экраны <span aria-hidden="true">↘</span></a><span class="mono">Ян Зелецкий · UI/UX</span></div></div>
+ <div class="hero-copy"><span class="kicker mono">ПодрядКонтрол · B2B</span><h1 id="main-title"><em>ПодрядКонтрол</em></h1><p>Мобильная адаптация системы строительного контроля. Сводка объектов, замечания и приёмка работ.</p><div class="actions"><a class="pill" href="#demo" data-pc-open>Открыть прототип <span aria-hidden="true">↗</span></a><span class="mono">Ян Зелецкий · UI/UX</span></div></div>
  <div class="hero-board" aria-hidden="true">
   <svg class="blueprint" viewBox="0 0 640 680" preserveAspectRatio="xMidYMid slice"><defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#9fbca0" opacity=".27"/></pattern></defs><rect width="640" height="680" fill="url(#grid)"/><g stroke="#c3e6ba" fill="none" opacity=".44"><path d="M38 129L240 34l322 141v357L365 633 38 489zm0 0 327 141 197-95M365 270v363M87 152v358m43-336v352m43-332v352m43-333v354m43-333v352m43-331v352M38 216l327 141 197-95m-524 41 327 141 197-95m-524 41 327 141 197-95m-524 41 327 141 197-95M411 249v361m47-384v361m47-385v362"/><path d="M33 584h548M33 573v22m548-22v22M592 74v494M581 74h22m-22 494h22" stroke-dasharray="4 5"/></g></svg>
   <div class="planlabel top mono"><i></i>Мобильные адаптивы</div><div class="planlabel bottom mono"><i></i>360 × 800 · Figma → HTML</div>
@@ -710,7 +712,7 @@
 <dl class="summary" id="role"><div><dt class="mono">Роль</dt><dd>Мобильные адаптивы</dd></div><div><dt class="mono">Отправная точка</dt><dd>Существующий дизайн продукта</dd></div><div><dt class="mono">Подача</dt><dd>Демо на вымышленных данных</dd></div></dl>
 <section class="sect" id="demo"><div class="intro case-intro"><span class="num mono">01 / Интерактивный прототип</span><h2 class="heading">От осмотра до приёмки</h2><p>Проследите одну работу глазами генподрядчика, подрядчика и заказчика. В прототипе вымышленные данные.</p></div>
  <div id="field-demo"></div>
- <p class="mobile-demo-next">Ниже — о том, как сложный рабочий процесс перенесли на телефон.</p>
+ 
 </section>
 <section class="why" id="decisions"><span class="num mono">02 / Задача и подход</span>
  <h2 class="heading">Как перенести сложный интерфейс на телефон</h2>
@@ -1473,6 +1475,27 @@ function positionNavMarker(dock){
  marker.style.setProperty('--nav-slot',Math.max(idx,0));
  nav.toggleAttribute('data-has-active',idx>=0);
 }
+const launcherGlyph='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>';
+const closeGlyph='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+let prototypeOpener=null;
+function openPrototype(opener){
+ const modal=$('.pc-prototype',root);
+ if(modal.open)return;
+ prototypeOpener={element:opener,key:opener?.dataset.p4};
+ modal.showModal();
+ document.documentElement.classList.add('pc-prototype-open');
+ $('.pc-prototype-close',modal).focus({preventScroll:true});
+}
+function closePrototype(){const shell=$('.pc-prototype',root);if(shell.open)shell.close();}
+function restorePrototypeFocus(){
+ if($('.pc-prototype',root).open)return;
+ document.documentElement.classList.remove('pc-prototype-open');
+ if($('.p4-camera:not([hidden])',root))closeCamera();else stopCamera();
+ const opener=prototypeOpener;prototypeOpener=null;
+ const trigger=opener?.element?.isConnected?opener.element:
+  [...root.querySelectorAll('.p4-guide button[data-p4]')].find(x=>x.dataset.p4===opener?.key)||$('.pc-launch',root);
+ trigger?.focus({preventScroll:true});
+}
 function render(toHeading=false,motion=''){
  const uid=ROLES[role], section=cur.area||cur.k, tabs=['home',role===0?'objects':'works','a','menu'];
  const active=section==='a'?'a':['n','v','p','r','obj','work'].includes(section)?(role===0?'objects':'works'):section;
@@ -1482,7 +1505,8 @@ function render(toHeading=false,motion=''){
  const existing=$('.p4-device',root), move=!!existing&&motionOK(), full=['fade','push','pop'].includes(motion);
  const modalHTML=sheet(), guideHTML=guide();
  if(!existing){
-  root.innerHTML='<div class="p4-layout">'+guideHTML+'<div class="p4-device" id="workspace-demo" data-ui="workspace"><header class="p4-head"></header><div class="p4-screen"><div class="p4-content"></div></div><div class="p4-modal-root"></div><span class="p4-sr" role="status"></span></div></div>';
+  root.innerHTML='<div class="p4-layout"><button type="button" class="pc-launch" aria-haspopup="dialog" aria-controls="pc-prototype"><span>'+launcherGlyph+'Прототип</span><span aria-hidden="true">↗</span></button>'+guideHTML+'<dialog class="pc-prototype" id="pc-prototype" aria-labelledby="pc-prototype-title"><header class="pc-prototype-bar"><strong id="pc-prototype-title">Прототип</strong><button class="pc-prototype-close" type="button" aria-label="Закрыть прототип">'+closeGlyph+'</button></header><div class="pc-prototype-body"><div class="p4-device" id="workspace-demo" data-ui="workspace"><header class="p4-head"></header><div class="p4-screen"><div class="p4-content"></div></div><div class="p4-modal-root"></div><span class="p4-sr" role="status"></span></div></div></dialog></div>';
+  $('.pc-prototype',root).addEventListener('close',restorePrototypeFocus);
   const device=$('.p4-device',root);device.insertBefore(nextDock,$('.p4-modal-root',device));
  }else{
   const oldGuide=$('.p4-guide',root);
@@ -1576,11 +1600,19 @@ async function fromFile(file){
 }
 const show=(x,b)=>{focusEl=b?.dataset.p4;let y=$('.p4-screen',root)?.scrollTop||0;dialog=x;render();$('.p4-screen',root).scrollTop=y;$('.p4-device',root)?.scrollIntoView({block:'nearest',behavior:'instant'});};
 const hide=()=>{stopCamera();let y=$('.p4-screen',root)?.scrollTop||0;dialog=null;render();$('.p4-screen',root).scrollTop=y;[...root.querySelectorAll('[data-p4]')].find(x=>x.dataset.p4===focusEl)?.focus({preventScroll:true});};
-root.addEventListener('click',e=>{
+root.addEventListener('click',e=>{ 
+ const launch=e.target.closest('.pc-launch');
+ if(launch){openPrototype(launch);return;}
+ if(e.target.closest('.pc-prototype-close')){closePrototype();return;}
  const deadline=$('.p4-due-fields',root);
  if(deadline&&!e.target.closest('.p4-due-fields')){for(const panel of deadline.querySelectorAll('details[open]'))panel.open=false;}
  const b=e.target.closest('button[data-p4]');if(!b)return;
  const [cmd,x,y]=b.dataset.p4.split(':');
+ if(b.closest('.p4-guide')&&['walkthrough','jump','reset'].includes(cmd)){
+  if(dialog){stopCamera();dialog=null;focusEl=null;}
+  openPrototype(b);
+ }
+
  if(dialog){
   if(cmd==='close'){hide();return;}
   if(cmd==='time-done'){const panel=b.closest('details');panel.open=false;$('summary',panel).focus({preventScroll:true});return;}
@@ -1654,6 +1686,10 @@ root.addEventListener('toggle',e=>{
 root.addEventListener('keydown',e=>{if(!dialog)return;if(e.key==='Escape'){e.preventDefault();const dropdown=e.target.closest('.p4-picker[open]')||$('.p4-due-fields .p4-picker[open]',root);if(dropdown){dropdown.open=false;$('summary',dropdown)?.focus();}else if($('.p4-camera:not([hidden])',root))closeCamera();else hide();}if(e.key==='Tab'){const all=[...root.querySelectorAll('.p4-sheet button,.p4-sheet input,.p4-sheet summary,.p4-sheet textarea')].filter(el=>!el.disabled&&el.getClientRects().length);if(e.shiftKey&&document.activeElement===all[0]){e.preventDefault();all.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===all.at(-1)){e.preventDefault();all[0]?.focus();}}});
 window.addEventListener('pagehide',stopCamera);
 render();
+document.querySelector('[data-pc-open]')?.addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();openPrototype(e.currentTarget);
+});
 })();
 
 </script></body></html>
