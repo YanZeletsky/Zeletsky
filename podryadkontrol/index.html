@@ -670,6 +670,20 @@
 .hero-board{background:#152a2c;min-height:540px}
 .hero-board>.case-hero-screens{width:100%;height:auto;display:block}
 @media(max-width:760px){.hero-board{min-height:0;padding:31px 0 34px}}
+/* Keep part of the surrounding case visible on a phone. */
+.mobile-demo-next{display:none}
+@media(max-width:760px){
+ #field-demo .p4-layout{padding-block-end:20px;gap:14px}
+ #field-demo #workspace-demo{width:min(380px,100%,max(286px,calc(100% - 32px)));height:min(64svh,540px);min-height:0;border:1px solid #9faeaa;border-radius:16px;box-shadow:0 6px 18px #20433513;scroll-margin-block:14svh}
+ #field-demo #workspace-demo>.p4-screen{overscroll-behavior-y:auto}
+ .mobile-demo-next{display:block;margin:14px 0 0;padding-inline:4px;color:var(--muted);font-size:.875rem;line-height:1.55}
+}
+@media(max-width:355px){
+ #field-demo #workspace-demo .place-actions .p4-btn{padding-inline:6px;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.22}
+}
+@media(max-width:760px) and (max-height:430px) and (orientation:landscape){
+ #field-demo #workspace-demo{height:74svh;scroll-margin-block:8svh}
+}
 </style></head><body>
 <div class="wrap">
 <header class="mast" id="top"><a href="#top" class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 19V9l8-5 8 5v10M4 19h16m-12 0v-6l4-3 4 3v6m-4-9v9"/></svg></span>ПодрядКонтрол</a><nav aria-label="Навигация кейса"><a href="#role">Роль</a><a href="#demo">Мобильные экраны ↘</a></nav><span class="mono edition">UX/UI · B2B</span></header>
@@ -686,6 +700,7 @@
 <dl class="summary" id="role"><div><dt class="mono">Роль</dt><dd>Мобильные адаптивы</dd></div><div><dt class="mono">Отправная точка</dt><dd>Существующий дизайн продукта</dd></div><div><dt class="mono">Подача</dt><dd>Демо на вымышленных данных</dd></div></dl>
 <section class="sect" id="demo"><div class="intro case-intro"><span class="num mono">01 / Интерактивный прототип</span><h2 class="heading">От осмотра до приёмки</h2><p>Проследите одну работу глазами генподрядчика, подрядчика и заказчика. В прототипе вымышленные данные.</p></div>
  <div id="field-demo"></div>
+ <p class="mobile-demo-next">Ниже — о том, как сложный рабочий процесс перенесли на телефон.</p>
 </section>
 <section class="why" id="decisions"><span class="num mono">02 / Задача и подход</span>
  <h2 class="heading">Как перенести сложный интерфейс на телефон</h2>

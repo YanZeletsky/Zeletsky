@@ -2,7 +2,7 @@ const SECTION_PROJECTS = {
   dev:["3","4"],
   art:["art_contours", "art_pull", "art_chip", "art_decisions", "art_buddha", "art_rooftops", "art_mountains"],
   games:["soundfield"],
-  design:["22","23","1","2","21"]
+  design:["23","22","1","2","21"]
 };
 const SECTION_DATA = {
   dev:{title:"Web",index:"01 / 04",lead:"Сайты и промостраницы: ясная структура, выразительная визуальная подача."},

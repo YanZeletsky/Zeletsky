@@ -489,3 +489,9 @@ body[data-view="mobile"] #caseDetail.case-detail--podryadkontrol .case-v1__title
 body[data-view="mobile"] #caseDetail.case-detail--podryadkontrol .case-v1__brand{display:none}
 body[data-view="mobile"] #caseDetail.case-detail--podryadkontrol .case-v1__tab-panel{min-height:0}
 body[data-view="mobile"] #caseDetail.case-detail--podryadkontrol .case-v1__actions{margin-top:16px}
+
+
+/* Mobile PodryadKontrol: fill the cover and keep the launch action full-width. */
+body[data-view="mobile"][data-screen="section"][data-section-id="design"] .work-grid .work-card[data-project-id="23"] .work-card__image{background:#1b3433}
+body[data-view="mobile"][data-screen="section"][data-section-id="design"] .work-grid .work-card[data-project-id="23"] .work-card__image img{object-fit:cover;object-position:center}
+body[data-view="mobile"] #caseDetail.case-detail--podryadkontrol .case-v1__actions .case-v1__prototype{flex:1 1 100%;width:100%;max-width:none;box-sizing:border-box}
