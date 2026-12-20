@@ -684,16 +684,16 @@ html.pc-prototype-open{overflow:hidden;overscroll-behavior:none}
 .pc-prototype{position:fixed;inset:0;box-sizing:border-box;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;background:#d3ded2;color:#182b2f;overscroll-behavior:none}
 .pc-prototype[open]{display:flex;flex-direction:column}
 .pc-prototype::backdrop{background:#152c26}
-.pc-prototype-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;min-height:56px;padding:max(4px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left));background:#f8faf8;border-bottom:1px solid #d5e1dc}
-.pc-prototype-bar strong{font-size:.875rem}
-.pc-prototype-bar button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #d6e0d9;border-radius:12px;background:#fff;color:#28463f}
-.pc-prototype-bar button:hover{background:#e8f0ea}
+/* The return-to-case action is separate from the app's local Back button. */
+#field-demo .pc-prototype .p4-nav{grid-template-columns:repeat(5,minmax(44px,1fr));min-width:calc(228px + 4 * var(--nav-gap));flex-basis:276px}
+#field-demo .pc-prototype .p4-nav-marker{width:calc((100% - 8px - 4 * var(--nav-gap)) / 5)}
+#field-demo .pc-prototype .pc-prototype-exit{color:#40566d}
 .pc-prototype-body{flex:1;min-height:0;display:grid;place-items:center;padding:clamp(8px,2vh,20px)}
 #field-demo .pc-prototype #workspace-demo{width:min(100%,460px);max-width:none;height:100%;min-height:0;margin:0;border:6px solid #202a35;border-radius:26px;box-shadow:0 12px 32px #20343240;container-type:inline-size}
 @media(max-width:760px){
  #field-demo .p4-guide{display:block}
  #field-demo .p4-guide>.p4-trials{margin:var(--s5) 0 0}
- .pc-prototype-body{padding:0 0 env(safe-area-inset-bottom);background:#f4f6f8}
+ .pc-prototype-body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#f4f6f8}
  #field-demo .pc-prototype #workspace-demo{width:100%;border:0;border-radius:0;box-shadow:none}
 }
 </style></head><body>
@@ -823,7 +823,7 @@ const systemGlyph={
  photo:'M4 5h16v14H4zm0 11 5-5 4 4 3-3 4 4m-6-7h.01',camera:'M4 7h4l2-3h4l2 3h4v13H4zm11.5 6.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z',clock:'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',check:'m5 12 4 4L19 6',
  review:'M15 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0zm-1 4 5 5',inbox:'M4 13l3-7h10l3 7v6H4zm0 0h5l1 2h4l1-2h5',active:'M4 12h4l2-5 4 10 2-5h4',close:'m6 6 12 12M18 6 6 18',contrast:'M12 4v16m8-8a8 8 0 1 1-16 0 8 8 0 0 1 16 0z'
 };
-Object.assign(systemGlyph,{dockBack:'m14 6-6 6 6 6',dockCheck:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-13 0 3 3 5-6',dockMenu:'M4 6h16M4 12h16M4 18h16'});
+Object.assign(systemGlyph,{dockBack:'m14 6-6 6 6 6',dockExit:'M13 5h6v14h-6M15 12H4m5-5-5 5 5 5',dockCheck:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-13 0 3 3 5-6',dockMenu:'M4 6h16M4 12h16M4 18h16'});
 const ico=(k)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(systemGlyph[k]||systemGlyph.file)+'"/></svg>';
 const clone=()=>JSON.parse(JSON.stringify(BASE));
 let db=clone(),role=0, cur={k:'home'},stack=[],filter={},dialog=null,focusEl=null,flash='';
@@ -1331,7 +1331,7 @@ function bottomNav(tabs,active){
  '<nav class="p4-nav" aria-label="Разделы приложения"><span class="p4-nav-marker" aria-hidden="true"></span>'+tabs.map(k=>{
  const label=role===1&&k==='works'?'Мои работы':AREAS[k][0];
  return '<button type="button" data-p4="nav:'+k+'" aria-label="'+label+'" '+(active===k?'aria-current="page"':'')+'>'+ico(glyph[k]||areaIcon(k))+'</button>';
- }).join('')+'</nav></div>';
+ }).join('')+'<button type="button" class="pc-prototype-exit" data-p4="prototype-exit" aria-label="Вернуться в кейс" title="Вернуться в кейс">'+ico('dockExit')+'</button></nav></div>';
 }
 const sizeFloatingDock=(dock)=>dock.parentElement?.style.setProperty('--p4-float-height',dock.offsetHeight+'px');
 const floatingDockObserver=typeof ResizeObserver==='function'?new ResizeObserver(entries=>entries.forEach(({target})=>sizeFloatingDock(target))):null;
@@ -1476,7 +1476,6 @@ function positionNavMarker(dock){
  nav.toggleAttribute('data-has-active',idx>=0);
 }
 const launcherGlyph='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>';
-const closeGlyph='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
 let prototypeOpener=null;
 function openPrototype(opener){
  const modal=$('.pc-prototype',root);
@@ -1484,7 +1483,7 @@ function openPrototype(opener){
  prototypeOpener={element:opener,key:opener?.dataset.p4};
  modal.showModal();
  document.documentElement.classList.add('pc-prototype-open');
- $('.pc-prototype-close',modal).focus({preventScroll:true});
+ $('.pc-prototype-exit',modal).focus({preventScroll:true});
 }
 function closePrototype(){const shell=$('.pc-prototype',root);if(shell.open)shell.close();}
 function restorePrototypeFocus(){
@@ -1505,7 +1504,7 @@ function render(toHeading=false,motion=''){
  const existing=$('.p4-device',root), move=!!existing&&motionOK(), full=['fade','push','pop'].includes(motion);
  const modalHTML=sheet(), guideHTML=guide();
  if(!existing){
-  root.innerHTML='<div class="p4-layout"><button type="button" class="pc-launch" aria-haspopup="dialog" aria-controls="pc-prototype"><span>'+launcherGlyph+'Прототип</span><span aria-hidden="true">↗</span></button>'+guideHTML+'<dialog class="pc-prototype" id="pc-prototype" aria-labelledby="pc-prototype-title"><header class="pc-prototype-bar"><strong id="pc-prototype-title">Прототип</strong><button class="pc-prototype-close" type="button" aria-label="Закрыть прототип">'+closeGlyph+'</button></header><div class="pc-prototype-body"><div class="p4-device" id="workspace-demo" data-ui="workspace"><header class="p4-head"></header><div class="p4-screen"><div class="p4-content"></div></div><div class="p4-modal-root"></div><span class="p4-sr" role="status"></span></div></div></dialog></div>';
+  root.innerHTML='<div class="p4-layout"><button type="button" class="pc-launch" aria-haspopup="dialog" aria-controls="pc-prototype"><span>'+launcherGlyph+'Прототип</span><span aria-hidden="true">↗</span></button>'+guideHTML+'<dialog class="pc-prototype" id="pc-prototype" aria-label="Прототип"><div class="pc-prototype-body"><div class="p4-device" id="workspace-demo" data-ui="workspace"><header class="p4-head"></header><div class="p4-screen"><div class="p4-content"></div></div><div class="p4-modal-root"></div><span class="p4-sr" role="status"></span></div></div></dialog></div>';
   $('.pc-prototype',root).addEventListener('close',restorePrototypeFocus);
   const device=$('.p4-device',root);device.insertBefore(nextDock,$('.p4-modal-root',device));
  }else{
@@ -1603,11 +1602,11 @@ const hide=()=>{stopCamera();let y=$('.p4-screen',root)?.scrollTop||0;dialog=nul
 root.addEventListener('click',e=>{ 
  const launch=e.target.closest('.pc-launch');
  if(launch){openPrototype(launch);return;}
- if(e.target.closest('.pc-prototype-close')){closePrototype();return;}
  const deadline=$('.p4-due-fields',root);
  if(deadline&&!e.target.closest('.p4-due-fields')){for(const panel of deadline.querySelectorAll('details[open]'))panel.open=false;}
  const b=e.target.closest('button[data-p4]');if(!b)return;
  const [cmd,x,y]=b.dataset.p4.split(':');
+ if(cmd==='prototype-exit'){closePrototype();return;}
  if(b.closest('.p4-guide')&&['walkthrough','jump','reset'].includes(cmd)){
   if(dialog){stopCamera();dialog=null;focusEl=null;}
   openPrototype(b);
