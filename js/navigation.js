@@ -57,6 +57,11 @@ function closeSection() {
 }
 function openProject(id, trigger) {
   if (body.dataset.screen !== "section") return;
+  const project = getProject(id);
+  if (project && project.casePage) {
+    window.location.assign(project.casePage);
+    return;
+  }
   return flowNavigate(function() { openProjectInstant(id, trigger); });
 }
 function closeProject() {

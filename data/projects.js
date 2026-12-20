@@ -166,6 +166,11 @@ const projects = {
       { label: 'Открыть прототип →', url: 'https://yanzeletsky.github.io/FlowPay/' },
       { label: 'Видео в VK →', url: 'https://vkvideo.ru/video-239041389_456239024' }
     ]
+  },
+  23: {
+    title: 'ПодрядКонтрол',
+    type: 'UX/UI · мобильные адаптивы',
+    casePage: './podryadkontrol/'
   }
    };
 
@@ -188,7 +193,8 @@ const PROJECT_META = {
   "17": { category:"posters", label:"Графика", short:"Афиша стендап-концерта" },
   "20": { category:"posters", label:"Графика", short:"Афиша SUP-сплава по реке Тверца" },
   "21": { category:"uxui", label:"UX/UI", short:"Интерактивный ипотечный калькулятор", preview:"img/ipoteka.png" },
-  "22": { category:"uxui", label:"UX/UI", short:"Цифровой банк с эскроу и AI-арбитром", preview:"img/flowpay.png" }
+  "22": { category:"uxui", label:"UX/UI", short:"Цифровой банк с эскроу и AI-арбитром", preview:"img/flowpay.png" },
+  "23": { category:"uxui", label:"UX/UI", short:"Мобильная адаптация системы строительного контроля", preview:"img/preview-podryadkontrol.webp" }
 };
 const SOUNDFIELD = {
   title:"Soundfield",

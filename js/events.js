@@ -127,4 +127,12 @@ function syncReal() {
 narrowMQ.addEventListener("change", syncReal);
 syncReal();
 
-
+// A return link from the full case restores its card in UX/UI.
+if (window.location.hash === "#uxui-podryadkontrol") {
+  openSectionInstant("design");
+  const index = getVisibleIds().indexOf("23");
+  if (index >= 0) {
+    carouselIndex = index;
+    renderWorkGrid();
+  }
+}
