@@ -92,7 +92,7 @@ function setView(view, replay) {
     const img = document.getElementById("artCaseImage");
     if (item && img) img.src = view === "mobile" ? item.mobile : item.desktop;
   }
-  if (body.dataset.screen === "project" && caseDetail.classList.contains("case-detail--flowpay") && !caseDetail.classList.contains("case-detail--soundfield")) {
+  if (body.dataset.screen === "project" && caseDetail.classList.contains("case-detail--flowpay") && !caseDetail.classList.contains("case-detail--soundfield") && !caseDetail.classList.contains("case-detail--podryadkontrol")) {
     syncFlowPayMobileLayout(true);
     window.dispatchEvent(new Event("resize"));
   }
@@ -128,12 +128,17 @@ narrowMQ.addEventListener("change", syncReal);
 syncReal();
 
 // A return link from the full case restores its card in UX/UI.
-if (window.location.hash === "#uxui-podryadkontrol") {
+const directPodryadkontrol = window.location.hash === "#case-podryadkontrol";
+if (directPodryadkontrol || window.location.hash === "#uxui-podryadkontrol") {
   openSectionInstant("design");
   const index = getVisibleIds().indexOf("23");
   if (index >= 0) {
     carouselIndex = index;
     renderWorkGrid();
+    if (directPodryadkontrol) {
+      const slot = body.dataset.view === "mobile" ? '[data-loop-group="7"]' : "";
+      openProjectInstant("23", workGrid.querySelector('[data-project-id="23"]' + slot));
+    }
     if (body.dataset.view === "mobile") {
       requestAnimationFrame(function() {
         const card = workGrid.querySelector('[data-loop-group="7"][data-project-id="23"]');

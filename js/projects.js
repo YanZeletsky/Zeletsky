@@ -428,9 +428,59 @@ function openSoundfieldCase(id, trigger, project) {
   document.getElementById("caseBack").focus();
 }
 
+function openPodryadkontrolCase(id, trigger, project) {
+  const info = CASE_SUMMARIES[id];
+  projectReturn = trigger || document.activeElement;
+  caseDetail.onpointerdown = caseDetail.onpointerup = caseDetail.onpointercancel = null;
+  caseDetail.classList.remove("case-detail--art", "case-detail--soundfield", "case-detail--mobile-flowpay");
+  caseDetail.classList.add("case-detail--flowpay", "case-detail--podryadkontrol");
+  caseDetail.dataset.caseId = id;
+  const tabs = info.tabs.map(function(tab, i) {
+    return '<button class="case-v1__tab' + (i === 0 ? ' is-active' : '') + '" id="pcTab-' + tab.id +
+      '" type="button" role="tab" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? '0' : '-1') +
+      '" aria-controls="pcTabPanel">' + escapeHTML(tab.label) + '</button>';
+  }).join("");
+  caseDetail.innerHTML = '<div class="case-detail__inner case-v1">' +
+    '<header class="case-v1__top"><button class="case-back" type="button" id="caseBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 17 7 7M7 16V7h9"/></svg><span>UX/UI</span></button><span class="case-v1__brand">SELECTED PROJECT · ПОДРЯДКОНТРОЛ</span><span aria-hidden="true"></span></header>' +
+    '<main class="case-v1__hero"><section class="case-v1__copy"><div class="case-v1__identity"><span class="case-v1__eyebrow">UX/UI · ' + escapeHTML(info.eyebrow) +
+    '</span><h1 class="case-v1__title">' + escapeHTML(project.title) + '</h1><p class="case-v1__subtitle">' + escapeHTML(info.subtitle) +
+    '</p><p class="case-v1__summary">' + escapeHTML(info.summary) + '</p></div><div class="case-v1__details"><div class="case-v1__tabs" role="tablist" aria-label="О проекте">' + tabs +
+    '</div><div class="case-v1__tab-panel" id="pcTabPanel" role="tabpanel" tabindex="0" aria-labelledby="pcTab-task"><p>' + escapeHTML(info.tabs[0].text) +
+    '</p></div><div class="case-v1__actions"><a class="case-v1__prototype" href="' + escapeHTML(project.casePage) + '" target="_blank" rel="noopener noreferrer">Открыть проект <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></div></section>' +
+    '<figure class="pc-case-art"><img src="' + asset("podryadkontrol-screens.webp") + '" width="960" height="634" alt="Три экрана ПодрядКонтроля: сводка объекта, устранение нарушения и приёмка работы"></figure></main></div>';
+  body.dataset.screen = "project";
+  sectionEl.inert = true;
+  caseDetail.setAttribute("aria-hidden", "false");
+  caseDetail.scrollTop = 0;
+  caseDetail.querySelector("#caseBack").addEventListener("click", closeProject);
+  const buttons = Array.from(caseDetail.querySelectorAll('[role="tab"]'));
+  const panel = caseDetail.querySelector("#pcTabPanel");
+  function activate(i, focus) {
+    buttons.forEach(function(button, j) {
+      button.classList.toggle("is-active", i === j);
+      button.tabIndex = i === j ? 0 : -1;
+      button.setAttribute("aria-selected", String(i === j));
+    });
+    panel.setAttribute("aria-labelledby", buttons[i].id);
+    panel.querySelector("p").textContent = info.tabs[i].text;
+    if (focus) buttons[i].focus();
+  }
+  buttons.forEach(function(button, i) {
+    button.addEventListener("click", function() { activate(i, false); });
+    button.addEventListener("keydown", function(event) {
+      const next = {ArrowRight:(i + 1) % buttons.length, ArrowLeft:(i + buttons.length - 1) % buttons.length, Home:0, End:buttons.length - 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      activate(next, true);
+    });
+  });
+  caseDetail.querySelector("#caseBack").focus({preventScroll:true});
+}
+
 function openProjectInstant(id, trigger) {
   const p = getProject(id);
   if (!p) return;
+  if (String(id) === "23") { openPodryadkontrolCase("23", trigger, p); return; }
   if (String(id) === "soundfield") { openSoundfieldCase(id, trigger, p); return; }
   if (ART_WORKS[String(id)]) { openArtCase(id, trigger, p); return; }
   if (CASE_SUMMARIES[String(id)]) { openFlowPayCase(id, trigger, p); return; }
@@ -505,6 +555,14 @@ function closeLightboxFlow(lightbox) {
   });
 }
 function closeProjectInstant() {
+  if (caseDetail.classList.contains("case-detail--podryadkontrol")) {
+    caseDetail.replaceChildren();
+    caseDetail.classList.remove("case-detail--podryadkontrol", "case-detail--flowpay");
+    delete caseDetail.dataset.caseId;
+    if (window.location.hash === "#case-podryadkontrol") {
+      history.replaceState(null, "", "#uxui-podryadkontrol");
+    }
+  }
   if (caseDetail.classList.contains("case-detail--soundfield")) {
     if (disposeSoundfieldPreview) disposeSoundfieldPreview();
     disposeSoundfieldPreview = null;
