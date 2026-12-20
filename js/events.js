@@ -134,5 +134,11 @@ if (window.location.hash === "#uxui-podryadkontrol") {
   if (index >= 0) {
     carouselIndex = index;
     renderWorkGrid();
+    if (body.dataset.view === "mobile") {
+      requestAnimationFrame(function() {
+        const card = workGrid.querySelector('[data-loop-group="7"][data-project-id="23"]');
+        if (card) workGrid.scrollTop = card.offsetTop - workGrid.offsetTop;
+      });
+    }
   }
 }
